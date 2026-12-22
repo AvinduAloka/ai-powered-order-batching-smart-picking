@@ -12,6 +12,14 @@ public sealed class XtrenaDbContext(DbContextOptions<XtrenaDbContext> options) :
     public DbSet<Employee> Employees => Set<Employee>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
+    // M2 master data
+    public DbSet<Category> Categories => Set<Category>();
+    public DbSet<Supplier> Suppliers => Set<Supplier>();
+    public DbSet<Product> Products => Set<Product>();
+    public DbSet<Zone> Zones => Set<Zone>();
+    public DbSet<Location> Locations => Set<Location>();
+    public DbSet<Cart> Carts => Set<Cart>();
+
     protected override void OnModelCreating(ModelBuilder b)
     {
         base.OnModelCreating(b);

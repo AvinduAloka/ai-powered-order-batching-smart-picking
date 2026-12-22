@@ -14,6 +14,13 @@ import { api } from './lib/api'
 const Login = lazy(() => import('./pages/auth/Login'))
 const Home = lazy(() => import('./pages/system/Home'))
 const Users = lazy(() => import('./pages/admin/Users'))
+
+// M2 - Product and Location Master Data
+const Products = lazy(() => import('./pages/master/Products'))
+const CategoriesSuppliers = lazy(() => import('./pages/master/CategoriesSuppliers'))
+const LocationTree = lazy(() => import('./pages/locations/LocationTree'))
+const Carts = lazy(() => import('./pages/locations/Carts'))
+
 const NotFound = lazy(() => import('./pages/system/NotFound'))
 const Forbidden = lazy(() => import('./pages/system/Forbidden'))
 const ServerError = lazy(() => import('./pages/system/ServerError'))
@@ -78,6 +85,25 @@ export default function App() {
           <Route path="admin">
             <Route path="users" element={guard('users.read')}>
               <Route index element={<Users />} />
+            </Route>
+          </Route>
+
+          {/* M2 - Product and Location Master Data */}
+          <Route path="master">
+            <Route path="products" element={guard('masterData.read')}>
+              <Route index element={<Products />} />
+            </Route>
+            <Route path="categories-suppliers" element={guard('masterData.read')}>
+              <Route index element={<CategoriesSuppliers />} />
+            </Route>
+          </Route>
+
+          <Route path="locations">
+            <Route path="tree" element={guard('locations.read')}>
+              <Route index element={<LocationTree />} />
+            </Route>
+            <Route path="carts" element={guard('carts.read')}>
+              <Route index element={<Carts />} />
             </Route>
           </Route>
 

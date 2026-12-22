@@ -8,6 +8,7 @@ using Microsoft.OpenApi;
 using Xtrena.Api.Domain.Constants;
 using Xtrena.Api.Features;
 using Xtrena.Api.Features.Auth.Common;
+using Xtrena.Api.Features.MasterData;
 using Xtrena.Api.Persistence;
 using Xtrena.Api.Persistence.Seeding;
 using Xtrena.Api.SharedKernel.Errors;
@@ -84,6 +85,7 @@ builder.Services.AddSwaggerGen(c =>
 // ---- VSA wiring: M1 features ඔක්කොම මෙතනින් ----
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddAuthFeature(builder.Configuration);   // Password/Jwt services + JwtOptions
+builder.Services.AddMasterDataFeature();
 builder.Services.AddScoped<ICurrentUser, HttpCurrentUser>();
 builder.Services.AddSingleton(TimeProvider.System);
     

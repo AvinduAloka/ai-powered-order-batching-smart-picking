@@ -233,6 +233,40 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [{ label: 'Dashboard', path: ROUTES.dashboard, icon: 'gauge' }],
   },
   {
+    heading: 'Master Data',
+    items: [
+      {
+        label: 'Products',
+        path: ROUTES.masterProducts,
+        permission: 'masterData.read',
+        icon: 'package',
+      },
+      {
+        label: 'Categories & Suppliers',
+        path: ROUTES.masterCategoriesSuppliers,
+        permission: 'masterData.read',
+        icon: 'layers',
+      },
+    ],
+  },
+  {
+    heading: 'Warehouse',
+    items: [
+      {
+        label: 'Location Tree',
+        path: ROUTES.locationsTree,
+        permission: 'locations.read',
+        icon: 'map',
+      },
+      {
+        label: 'Carts',
+        path: ROUTES.locationsCarts,
+        permission: 'carts.read',
+        icon: 'cart',
+      },
+    ],
+  },
+  {
     heading: 'Administration',
     items: [{ label: 'Users', path: ROUTES.adminUsers, permission: 'users.read', icon: 'users' }],
   },
